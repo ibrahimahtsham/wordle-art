@@ -1,7 +1,7 @@
 // Picture shapes. "#" = ink, "+" = second ink, "." = background.
 // One-ink shapes are also tried in mixed styles (alternating rows, columns, checkers).
 // 5-row shapes get a solved (all green) row added in "Win" mode,
-// or a blank row in "Lose" mode. 6-row shapes are "Lose" only.
+// or are moved down one row in "Lose" mode (the last row must be part of the art).
 window.SHAPES = [
   // 5 rows
   [".#.#.", "#####", "#####", ".###.", "..#.."], // heart
@@ -62,7 +62,13 @@ window.SHAPES = [
   ["#...#", "#####", "#...#", "#####", "#...#", "#####"], // ladder
   ["#...#", ".#.#.", "..#..", "..#..", ".#.#.", "#...#"], // tall x
   ["#....", ".#...", "..#..", "...#.", "..#..", ".#..."], // zigzag
-  [".#.#.", "#####", "#####", ".###.", "..#..", "....."], // heart low
+  ["..#..", ".#.#.", "#...#", "#...#", ".#.#.", "..#.."], // tall diamond
+  ["..#..", ".###.", "#.#.#", "..#..", "..#..", "..#.."], // tall arrow
+  ["#####", "#...#", "#...#", "#...#", "#...#", "#####"], // tall frame
+  [".....", "#####", ".....", "#####", ".....", "#####"], // stripes
+  ["..#..", ".###.", "#.#.#", "..#..", ".#.#.", "#...#"], // person
+  ["#####", "#+++#", "#+.+#", "#+.+#", "#+++#", "#####"], // tall target
+  ["..#..", ".###.", ".#+#.", ".###.", "#.#.#", "+.+.+"], // rocket
   ["..#..", ".###.", "#####", "#####", ".###.", "..#.."], // gem
   ["#.#.#", ".#.#.", "#.#.#", ".#.#.", "#.#.#", ".#.#."], // checks tall
   ["#+#+#", "+#+#+", "#+#+#", "+#+#+", "#+#+#", "+#+#+"], // full checks tall
