@@ -1,5 +1,7 @@
 # Wordle Art
 
+**Play it: https://ibrahimahtsham.github.io/wordle-art/**
+
 Turn today's Wordle into pixel art. Type in the day's answer, pick a picture, and it tells you which guesses to play to draw it on your board.
 
 ![Enter today's word](screenshots/enter.png)
@@ -20,7 +22,7 @@ Turn today's Wordle into pixel art. Type in the day's answer, pick a picture, an
 
 ## Run it
 
-No install, no build. Open `index.html` in a browser.
+Play online at https://ibrahimahtsham.github.io/wordle-art/, or open `index.html` locally. No install, no build.
 
 Shortcut links: `index.html#crane` opens the gallery for a word, `index.html#crane/lose/3` opens a picture directly.
 
