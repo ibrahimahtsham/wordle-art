@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordle Art</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <button id="back" class="icon" hidden aria-label="Back">←</button>
+    <h1>Wordle Art</h1>
+  </header>
+
+  <!-- 1. enter today's word -->
+  <main id="view-enter" class="view">
+    <p class="hint">Type today's word</p>
+    <div id="entry" class="board-row"></div>
+    <input id="entry-input" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Today's word">
+  </main>
+
+  <!-- 2. gallery -->
+  <main id="view-gallery" class="view" hidden>
+    <div class="tabs">
+      <button data-mode="win" class="on">Win</button>
+      <button data-mode="lose">Lose</button>
+    </div>
+    <div id="gallery" class="gallery"></div>
+  </main>
+
+  <!-- 3. one picture with its words -->
+  <main id="view-art" class="view" hidden>
+    <div id="board" class="board"></div>
+    <button id="reroll" class="plain">Other words</button>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/words.js"></script>
+  <script src="js/wordle.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
