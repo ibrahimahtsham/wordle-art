@@ -81,10 +81,12 @@
       const twoTone = shape.some((s) => s.includes("+"));
       for (const paint of twoTone ? TWO_TONE : SOLID.concat(MIXED)) {
         let rows = shape.map((s, r) => s.split("").map((ch, c) => paint(ch, r, c)));
-        // Win: art + solved row. Lose: art pushed to the bottom so the last guess is part of it.
-        if (rows.length === 5) rows = mode === "win" ? rows.concat([WIN]) : [BLANK].concat(rows);
+        // Win: art + solved row. Lose: art stretched to 6 rows (middle row doubled)
+        // and it must fill both the first and the last row.
+        if (rows.length === 5) rows = mode === "win" ? rows.concat([WIN]) : rows.slice(0, 3).concat(rows.slice(2));
         else if (mode === "win") continue;
-        if (mode === "lose" && rows[5].every((c) => c === 0)) continue;
+        const empty = (r) => r.every((c) => c === 0);
+        if (mode === "lose" && (empty(rows[0]) || empty(rows[5]))) continue;
 
         // Only the last row of a win may be all green; a loss has none.
         const body = mode === "win" ? rows.slice(0, 5) : rows;

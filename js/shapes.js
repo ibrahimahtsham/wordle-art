@@ -1,7 +1,7 @@
 // Picture shapes. "#" = ink, "+" = second ink, "." = background.
 // One-ink shapes are also tried in mixed styles (alternating rows, columns, checkers).
 // 5-row shapes get a solved (all green) row added in "Win" mode,
-// or are moved down one row in "Lose" mode (the last row must be part of the art).
+// or are stretched to 6 rows in "Lose" mode (middle row doubled; first and last rows must be part of the art).
 window.SHAPES = [
   // 5 rows
   [".#.#.", "#####", "#####", ".###.", "..#.."], // heart
